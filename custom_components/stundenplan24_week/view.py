@@ -28,7 +28,7 @@ def cached_view(data, requested, config, now):
     for monday in sorted({day - timedelta(days=day.weekday()) for day in dates}):
         if structured:
             _, rows = card_rows(lessons, monday, show_room=config.get("show_room", True),
-                                show_teacher=config.get("show_teacher", False))
+                                show_teacher=config.get("show_teacher", False), include_details=True)
         else:
             # Legacy providers only guarantee the selected sensor week.
             rows = data.get("rows_table", []) if meta.get("week_start") == monday.strftime("%Y%m%d") else []

@@ -1,5 +1,7 @@
 # Stundenplan Suite (Home Assistant)
 
+<img src="custom_components/stundenplan24_week/brand/icon.png" alt="Stundenplan Suite" width="96" height="96">
+
 ![Version](https://img.shields.io/github/v/release/fabel-smith/stundenplan-suite)
 ![Maintenance](https://img.shields.io/maintenance/yes/2026)
 ![License](https://img.shields.io/github/license/fabel-smith/stundenplan-suite)

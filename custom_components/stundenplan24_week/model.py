@@ -101,7 +101,7 @@ def day_summary(lessons: list[Lesson], day: date, *, verified: bool = False,
 
 
 def card_rows(lessons: list[Lesson], monday: date, *, show_room: bool = True,
-              show_teacher: bool = False) -> tuple[list[dict], list[dict]]:
+              show_teacher: bool = False, include_details: bool = False) -> tuple[list[dict], list[dict]]:
     grid: dict[tuple[str, str, str], dict] = {}
     for item in ordered(lessons):
         dt = date.fromisoformat(item.date)
@@ -128,6 +128,12 @@ def card_rows(lessons: list[Lesson], monday: date, *, show_room: bool = True,
             parts.extend(item.teachers)
         parts.extend(item.notes)
         cell = "\n".join(x for x in parts if x)
+        detail = {"text": cell, "subject": text,
+                  "rooms": list(item.rooms) if show_room else [],
+                  "teachers": list(item.teachers) if show_teacher else [],
+                  "notes": list(item.notes)}
+        if include_details and item.kind != "break":
+            row.setdefault("cell_details", {}).setdefault(DAYS[col], []).append(detail)
         original = item.original if isinstance(item.original, dict) else {}
         old_subject = original.get("subject")
         if (item.kind == "lesson" and item.status == "changed" and "subject" in item.changes
@@ -142,6 +148,13 @@ def card_rows(lessons: list[Lesson], monday: date, *, show_room: bool = True,
             row.setdefault("subject_changes", {}).setdefault(DAYS[col], []).append({
                 "current": cell, "original": "\n".join(old_parts),
             })
+            if include_details:
+                detail["original"] = {
+                    "text": "\n".join(old_parts), "subject": old_subject.strip(),
+                    "rooms": [v for v in original.get("rooms", []) if isinstance(v, str) and v] if show_room and isinstance(original.get("rooms"), list) else [],
+                    "teachers": [v for v in original.get("teachers", []) if isinstance(v, str) and v] if show_teacher and isinstance(original.get("teachers"), list) else [],
+                    "notes": [],
+                }
         row["cells"][col] = "\n\n".join(x for x in (row["cells"][col], cell) if x)
         priority = STYLE_PRIORITY.get(item.status, 0)
         if priority > row["style_priorities"][col]:
@@ -162,6 +175,7 @@ def card_rows(lessons: list[Lesson], monday: date, *, show_room: bool = True,
     table = [dict(r) if r.get("break") else
              {"time": r["time"], "start": r["start"], "end": r["end"],
               **dict(zip(DAYS, r["cells"])),
+              **({"cell_details": r["cell_details"]} if "cell_details" in r else {}),
               **({"subject_changes": r["subject_changes"]} if "subject_changes" in r else {}),
               **({"cell_styles": r["cell_styles"]} if "cell_styles" in r else {})}
              for r in rows]

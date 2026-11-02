@@ -26,6 +26,35 @@ def test_view_is_date_bound_and_does_not_mutate_selected_week():
     assert 'view_loaded_days' not in compact_week_attributes(data)
 
 
+@pytest.mark.parametrize('room', ['R11a', 'Werk', 'EDV2', 'K6'])
+def test_view_explicit_roles_without_bloating_sensor(room):
+    data = result(student([lesson(rooms=[room], teachers=['Gu', 'Br'], notes=['Material'])]))
+    view = cached_view(data, [DAY.isoformat()], {'show_teacher': True}, NOW)
+    row = view['weeks'][DAY.isoformat()][0]
+    assert row['cell_details']['Mo'] == [{'text': row['Mo'], 'subject': 'Ph',
+        'rooms': [room], 'teachers': ['Gu', 'Br'], 'notes': ['Material']}]
+    assert all('cell_details' not in row for row in compact_week_attributes(data)['rows_table'])
+    hidden = cached_view(data, [DAY.isoformat()], {'show_teacher': False, 'show_room': False}, NOW)
+    detail = hidden['weeks'][DAY.isoformat()][0]['cell_details']['Mo'][0]
+    assert detail['rooms'] == detail['teachers'] == []
+    assert detail['text'] == 'Ph\nMaterial'
+
+
+def test_view_details_parallel_and_changed_lessons():
+    items = [lesson(subject='Ku', rooms=['Werk', 'R11a'], teachers=['Gu']),
+             lesson('20', subject='E', rooms=['R11a'], teachers=['Br'], status='changed',
+                    changes=['subject'], original={'subject': 'D', 'rooms':['Werk'], 'teachers':['Gu']})]
+    data = result(student(items))
+    row = cached_view(data, [DAY.isoformat()], {'show_teacher': True}, NOW)['weeks'][DAY.isoformat()][0]
+    details = row['cell_details']['Mo']
+    assert len(details) == 2
+    changed = next(d for d in details if d['subject'].startswith('E'))
+    assert changed['original'] == {'text':'D\nWerk\nGu', 'subject':'D', 'rooms':['Werk'], 'teachers':['Gu'], 'notes':[]}
+    filtered = result(student(items), {'excluded_course_ids':['10']})
+    row = cached_view(filtered, [DAY.isoformat()], {'show_teacher':True}, NOW)['weeks'][DAY.isoformat()][0]
+    assert len(row['cell_details']['Mo']) == 1
+
+
 def test_missing_day_and_stale_data_never_reuse_another_week():
     data = adjacent_data()
     view = cached_view(data, ['2026-11-16'], {}, NOW)

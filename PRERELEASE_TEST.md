@@ -5,9 +5,9 @@ Bitte vorher ein HA-Backup erstellen. Die stabile Nutzung muss nicht umgestellt 
 
 ## Passende Versionen
 
-- Schulmanager Online: **v0.13.0b4**
-- Stundenplan Suite: **v0.4.0b3**
-- Stundenplan Card: **v3.11.0-beta.2**
+- Schulmanager Online: **v0.13.0b5**
+- Stundenplan Suite: **v0.4.0b4**
+- Stundenplan Card: **v3.11.0-beta.3**
 
 Die neue Kursauswahl benoetigt alle drei passenden Staende. Bestehende Quellen
 werden nicht automatisch umgestellt. Manuelle Plaene, JSON und Stundenplan24
@@ -68,7 +68,7 @@ Vor einem Rueckwechsel auf b1 die Wochentagsregeln entfernen; b1 wertet sie nich
 ## Neu in b3 und Card beta.2: Wochenwechsel am Wochenende
 
 1. Beide oben genannten Vorabversionen installieren, HA neu starten und das
-   Dashboard vollstaendig neu laden. Schulmanager Online v0.13.0b4 kann bleiben.
+   Dashboard vollstaendig neu laden. Schulmanager Online v0.13.0b5 wird mitgetestet.
 2. In einer Karte mit dem Suite-Wochensensor **Ansicht & Rolling > Ganze Woche**
    oeffnen. Unter **Automatisch zur naechsten Woche** **Ab Samstag** oder
    **Ab Sonntag** waehlen. Ohne Auswahl bleibt es bei **Erst am Montag**.
@@ -84,6 +84,13 @@ Mehrere Datenwochen liefert die neue Schulmanager-Schnittstelle. Alte Quellen
 koennen weiterhin nur ihre tatsaechlich geladene Woche bereitstellen.
 Die manuelle Wochenwahl bleibt bei -1 bis +1. Dieser Test erweitert sie noch
 nicht auf +2 und laedt keine zusaetzlichen Wochen bei Schulmanager nach.
+
+## Gemeinsamer Abschlusstest
+
+1. Nach dem HACS-Update die normale Karte (nicht die separate Testressource) verwenden.
+2. An einem Schultag mit mehreren Kursen Fach, Lehrkraft und Raum mit den Quelldaten vergleichen.
+3. Unter **Fächer umbenennen** testweise ein Kürzel umbenennen. Nur die Anzeige dieser Karte soll wechseln.
+4. Bei einer leeren Woche zwischen noch fehlenden Daten und einer vollständig geladenen Woche ohne Unterricht unterscheiden.
 
 ## Rueckmeldung
 
