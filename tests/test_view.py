@@ -55,6 +55,28 @@ def test_view_details_parallel_and_changed_lessons():
     assert len(row['cell_details']['Mo']) == 1
 
 
+@pytest.mark.parametrize('offset', [5, 6])
+def test_weekend_extended_range_keeps_both_future_weeks(offset):
+    weekend = NOW + timedelta(days=offset)
+    source = student(fetched_at=weekend.isoformat())
+    source['range']['end'] = '2026-11-22'
+    for i in range(14, 21):
+        day = DAY + timedelta(days=i)
+        source['days'].append({'date': day.isoformat(), 'loaded': True, 'lessons': []})
+    for i, subject in [(7, 'Next'), (14, 'Following')]:
+        day = DAY + timedelta(days=i)
+        source['days'][i]['lessons'] = [lesson(date=day.isoformat(), subject=subject,
+            start=f'{day}T08:00:00+01:00', end=f'{day}T08:45:00+01:00')]
+    data = result(source, now=weekend)
+    view = cached_view(data, ['2026-11-09', '2026-11-16'], {}, weekend)
+    assert view['loaded_days'] == ['2026-11-09', '2026-11-16']
+    assert view['weeks']['2026-11-09'][0]['Mo'].startswith('Next')
+    assert view['weeks']['2026-11-16'][0]['Mo'].startswith('Following')
+    filtered = result(source, {'excluded_course_weekdays': {'10': ['mon']}}, now=weekend)
+    assert all(not rows for rows in cached_view(filtered,
+        ['2026-11-09', '2026-11-16'], {}, weekend)['weeks'].values())
+
+
 def test_missing_day_and_stale_data_never_reuse_another_week():
     data = adjacent_data()
     view = cached_view(data, ['2026-11-16'], {}, NOW)

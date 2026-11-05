@@ -16,10 +16,10 @@ Sie verbindet **stundenplan24.de** oder die benutzerdefinierte Home-Assistant-In
 **Schulmanager Online** mit der Karte und stellt den Stundenplan in einem einheitlichen
 Sensorformat bereit.
 
-**Vorabversion v0.4.0b2 (nur zum freiwilligen Testen):**
-optionale direkte Schulmanager-Anbindung mit Kursauswahl, Fachwechsel-Vergleich
-für Card v3.11.0-beta.1 und Stundenplan24-Abruf im Hintergrund nach dem HA-Start.
-[Änderungen](RELEASE_NOTES_0.4.0b2.md) · [Kurze Testanleitung](PRERELEASE_TEST.md).
+**Neu ab v0.4.0:** Optionale direkte Schulmanager-Anbindung mit Kursauswahl
+und Wochentagsfiltern, eindeutige Raum-/Lehrerzuordnung sowie datumsgenaue Ansichten
+für Card v3.11.0. Stundenplan24 lädt beim HA-Start im Hintergrund.
+[Änderungen und Update](RELEASE_NOTES_0.4.0.md) · [Schulmanager einrichten](SCHULMANAGER_SCHEDULE.md).
 
 ➡️ **Anzeige & Visualisierung** erfolgt über die **stundenplan-card**:  
 https://github.com/fabel-smith/stundenplan-card
@@ -134,10 +134,10 @@ Voraussetzung ist die eingerichtete benutzerdefinierte Integration
 Die Suite benötigt keine zusätzlichen Schulmanager-Zugangsdaten, sondern liest die
 bereits in Home Assistant vorhandenen Entitäten.
 
-**Optional im Teststand Suite v0.4.0b2:** Die neue Anbindung liest stattdessen die Aktion
-`schulmanager.get_schedule`. Sie wurde mit **Schulmanager Online v0.13.0b4**
-getestet. Diese Vorabversion muss bei Bedarf bewusst über HACS gewählt werden;
-für bestehende Einrichtungen ist kein Wechsel nötig.
+**Optional ab Suite v0.4.0:** Die neue Anbindung liest stattdessen die Aktion
+`schulmanager.get_schedule` und benötigt **Schulmanager Online v0.13.0 oder neuer**.
+Alle drei Komponenten sind regulär verfügbar; Vorabversionen sind nicht erforderlich.
+Für bestehende Einrichtungen ist kein Wechsel der Datenquelle nötig.
 Unter **Konfigurieren → Neue Schulmanager-Schnittstelle verwenden** lassen sich
 Kind und Konto auswählen und anschließend nicht benötigte Kurse ausblenden.
 Die bisherigen Quellen bleiben beim Umstellen gespeichert.

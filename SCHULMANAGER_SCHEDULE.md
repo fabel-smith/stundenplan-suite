@@ -1,8 +1,8 @@
 # Schulmanager mit Kursauswahl
 
-In der Vorabversion **v0.4.0b2** ist die direkte Anbindung optional verfügbar. Voraussetzung
-ist die Aktion `schulmanager.get_schedule` der Integration von MrIcemanLE.
-Getestet wurde **Schulmanager Online v0.13.0b4**, noch eine Vorabversion.
+Ab **Suite v0.4.0** ist die direkte Anbindung optional verfügbar. Voraussetzung
+ist **Schulmanager Online v0.13.0 oder neuer** von MrIcemanLE mit der Aktion
+`schulmanager.get_schedule`. Dazu wird **Stundenplan Card v3.11.0** empfohlen.
 Die bisherige Kalender-/Sensor-Anbindung funktioniert weiterhin und wird nicht
 automatisch umgestellt.
 
@@ -20,7 +20,7 @@ besucht, muss weiterhin bekannt sein; die Suite rät diese Zuordnung nicht.
 Neue Kurse bleiben sichtbar. Gespeicherte Ausschlüsse bleiben auch über Ferien erhalten.
 Sonderstunden ohne Kurskennung werden vorsichtshalber nicht ausgeblendet.
 
-## Wochentagsfilter (ab v0.4.0b2)
+## Wochentagsfilter
 
 Zusaetzlich zum bisherigen Ausschluss ganzer Kurse gibt es
 zwei Auswahllisten: **An allen Tagen ausblenden** und **Nur an bestimmten
@@ -37,7 +37,7 @@ Kindes oder Kontos werden beide Arten von Kursfiltern zurueckgesetzt.
 Die Karte erhaelt die Tagesbeschraenkung im angezeigten Kursnamen, zum Beispiel
 **nur Montag**. Es ist kein zusaetzlicher Kartenfilter erforderlich.
 
-Kurzer Praxistest nach Installation der Vorabversion:
+Kurzer Praxistest nach der Einrichtung:
 
 1. Einen Kurs mit Unterricht an mindestens zwei Tagen nur montags ausblenden.
 2. Pruefen, dass andere Tage und andere Parallelkurse unveraendert bleiben.
@@ -56,7 +56,7 @@ Bei neu angelegten Einträgen müssen diese Quellen dann erst ausgewählt werden
 
 ## Anzeige in der Karte
 
-Card **v3.11.0-beta.1** zeigt unter **Inhalte filtern** die bereits durch die Suite
+Card **v3.11.0** zeigt unter **Inhalte filtern** die bereits durch die Suite
 ausgeblendeten Kurse schreibgeschützt an. Zusätzliche Kartenfilter gelten nur für
 die einzelne Karte; Suite-Filter gelten für alle Anzeigen derselben Suite-Quelle.
 
