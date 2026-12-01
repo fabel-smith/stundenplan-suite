@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 
-from .model import Lesson, payload
+from .model import Lesson, payload, subject_label
 from .schulmanager import add_missing_plan_breaks
 
 DOMAIN = "schulmanager"
@@ -152,6 +152,7 @@ def normalize_schedule(student, monday, now, config):
                 original=item.get("original"), source_type=str(item.get("source_type") or ""),
                 source_id=str(item["id"]), confidence="corroborated" if fresh else "reported",
                 course_id=str(course) if course is not None else None, group=item.get("group"),
+                subject_label=subject_label(item.get("subject_label")),
             )
             if lesson.kind not in ("lesson", "event", "break", "unknown") or lesson.status not in (
                     "scheduled", "changed", "cancelled", "unknown"):

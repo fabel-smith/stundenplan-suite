@@ -67,6 +67,23 @@ Mehrere Räume desselben Kurses bleiben erhalten; andere Kurse bleiben getrennt.
 
 ## Daten und Grenzen
 
+### Kursbezeichnungen (ab Suite v0.5.0)
+
+Schulmanager Online ab v0.14.0 liefert optional `subject_label`, auch unter
+`original`. Die Suite reicht diese Bezeichnung getrennt vom ursprünglichen
+Fachnamen durch: in den strukturierten Unterrichtsdaten sowie in `cell_details`
+der datumsgebundenen `stundenplan24_week.get_view`-Antwort. Das kompakte
+`rows_table`-Sensorattribut bleibt unverändert.
+
+Die Stundenplan Card ab v3.12.0 bietet unter **Fachnamen & Abweichungen**
+den standardmäßig ausgeschalteten Schalter **Kursbezeichnung anzeigen**.
+Fehlende oder ungültige Bezeichnungen ändern die Anzeige nicht. Eigene
+Umbenennungen und datierte Ersetzungen haben Vorrang. Kurskennungen, Fachfilter,
+Fachfarben und die Auswertung von Unterricht/Ausfällen bleiben unverändert.
+Es entstehen keine zusätzlichen Abrufe bei der Schule.
+
+### Verfügbarkeit
+
 Die Suite liest den vorhandenen Datenbestand der Schulmanager-Integration und
 erzeugt damit keine zusätzlichen Anfragen an die Schule. Geladene leere Tage,
 nicht geladene Zeiträume und veraltete/nicht verfügbare Quellen werden unterschieden.

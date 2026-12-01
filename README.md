@@ -16,6 +16,10 @@ Sie verbindet **stundenplan24.de** oder die benutzerdefinierte Home-Assistant-In
 **Schulmanager Online** mit der Karte und stellt den Stundenplan in einem einheitlichen
 Sensorformat bereit.
 
+**Neu ab v0.5.0:** Die direkte Schulmanager-Anbindung übernimmt zusätzlich die
+optionalen Kursbezeichnungen der Schule. Diese lassen sich in der Stundenplan
+Card ab v3.12.0 einschalten. [Änderungen und Update](RELEASE_NOTES_0.5.0.md).
+
 **Neu ab v0.4.0:** Optionale direkte Schulmanager-Anbindung mit Kursauswahl
 und Wochentagsfiltern, eindeutige Raum-/Lehrerzuordnung sowie datumsgenaue Ansichten
 für Card v3.11.0. Stundenplan24 lädt beim HA-Start im Hintergrund.

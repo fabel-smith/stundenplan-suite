@@ -31,6 +31,11 @@ CELL_STYLES = {
 STYLE_PRIORITY = {"changed": 1, "cancelled": 2}
 
 
+def subject_label(value: Any) -> str:
+    """Optional display metadata must never change the canonical subject."""
+    return value.strip() if isinstance(value, str) and not any(c in value for c in "\r\n") else ""
+
+
 @dataclass
 class Lesson:
     date: str
@@ -51,12 +56,15 @@ class Lesson:
     source_id: str = ""
     course_id: str | None = None
     group: str | None = None
+    subject_label: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         for key in ("course_id", "group"):
             if data[key] is None:
                 data.pop(key)
+        if not data["subject_label"]:
+            data.pop("subject_label")
         # Stable under input reordering; no personal source IDs are needed.
         identity = [self.source_id, self.date, self.period, self.start, self.end,
                     self.subject, self.teachers, self.rooms, self.kind, self.status]
@@ -132,6 +140,8 @@ def card_rows(lessons: list[Lesson], monday: date, *, show_room: bool = True,
                   "rooms": list(item.rooms) if show_room else [],
                   "teachers": list(item.teachers) if show_teacher else [],
                   "notes": list(item.notes)}
+        if display_label := subject_label(item.subject_label):
+            detail["subject_label"] = display_label
         if include_details and item.kind != "break":
             row.setdefault("cell_details", {}).setdefault(DAYS[col], []).append(detail)
         original = item.original if isinstance(item.original, dict) else {}
@@ -155,6 +165,8 @@ def card_rows(lessons: list[Lesson], monday: date, *, show_room: bool = True,
                     "teachers": [v for v in original.get("teachers", []) if isinstance(v, str) and v] if show_teacher and isinstance(original.get("teachers"), list) else [],
                     "notes": [],
                 }
+                if display_label := subject_label(original.get("subject_label")):
+                    detail["original"]["subject_label"] = display_label
         row["cells"][col] = "\n\n".join(x for x in (row["cells"][col], cell) if x)
         priority = STYLE_PRIORITY.get(item.status, 0)
         if priority > row["style_priorities"][col]:
